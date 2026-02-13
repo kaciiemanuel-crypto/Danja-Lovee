@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Danja ❤️</title>
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff4e8a;
+    font-size: 28px;
+    opacity: 1;
+    transition: opacity 2s ease;
+    z-index: 10;
+}
+
+.container {
+    position: absolute;
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+h1 {
+    color: #ff4e8a;
+    font-size: 22px;
+}
+
+p {
+    font-size: 15px;
+    color: #555;
+    margin-top: 15px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4e8a;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+button:hover {
+    background: #ff2e75;
+}
+
+#noBtn { background: #aaa; }
+
+.hidden { display: none; }
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Intro screen -->
+<div id="intro"> Për zemren time❤️</div>
+
+<!-- Main container -->
+<div class="container" id="mainContainer">
+    <h1> Danja ime ❤️</h1>
+    <p id="message"></p>
+
+    <button onclick="startMusic()">Surprizë!!! 💕</button>
+
+    <div id="questions" class="hidden">
+        <p>A deshiron te jeshë e dashura ime e parë per Shën Valentin? 💖</p>
+        <button onclick="showForever()">PO 😍</button>
+        <button id="noBtn" onclick="moveNo()">Ska jo 🙈</button> 
+        <p>Ta fus unazen te gishti? 💍 </p>
+
+        <div id="forever" class="hidden">
+            <button onclick="celebrate()">PO ABSOLUTISHT 🥰</button>
+        </div>
+    </div>
+
+    <div id="finalMessage" class="hidden" style="margin-top:20px; color:#ff4e8a; font-size:18px;">
+        Danja ❤️ Emanuel Gjithmon 
+    </div>
+</div>
+
+<!-- YouTube background music -->
+<iframe 
+    id="ytplayer"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/VIDEO_ID_HERE?autoplay=0&loop=1&playlist=VIDEO_ID_HERE&controls=0&modestbranding=1"
+    frameborder="0"
+    allow="autoplay"
+></iframe>
+
+<script>
+const text = "Danja, ti e bën botën time më të ndritshme, zemrën time më të butë dhe jetën time më të lumtur çdo ditë... 💕";
+let i = 0;
+
+// Typewriter effect
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+// Fade intro and show main container
+window.onload = () => {
+    setTimeout(() => {
+        document.getElementById("intro").style.opacity = 0;
+        setTimeout(() => {
+            document.getElementById("intro").style.display = "none";
+            const container = document.getElementById("mainContainer");
+            container.style.opacity = 1;
+        }, 2000);
+    }, 2000); // 2 sec intro
+    typeWriter();
+}
+
+// Start music after first tap
+function startMusic() {
+    const player = document.getElementById("ytplayer");
+    player.src = player.src.replace("autoplay=0","autoplay=1"); // fade in music
+
+    document.querySelector("button").style.display = "none";
+    document.getElementById("questions").classList.remove("hidden");
+}
+
+// Show forever question
+function showForever() {
+    document.getElementById("forever").classList.remove("hidden");
+}
+
+// No button moves playfully
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+
+    const maxX = container.clientWidth - btn.offsetWidth;
+    const maxY = container.clientHeight - btn.offsetHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    btn.style.position = "absolute";
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+}
+
+// Celebrate with hearts and final message
+function celebrate() {
+    document.getElementById("finalMessage").classList.remove("hidden");
+    alert("Te dua gjithmon, zemer ❤️");
+
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
